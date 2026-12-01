@@ -1,5 +1,5 @@
 ///|
-pub type Headers Map[String, String]
+pub struct Headers(Map[String, String])
 
 ///|
 pub fn Headers::new() -> Headers {
@@ -8,10 +8,17 @@ pub fn Headers::new() -> Headers {
 
 ///|
 pub fn Headers::append(self : Headers, key : String, value : String) -> Unit {
-  self._[key] = value
+  self.0[key] = value
 }
 
 ///|
-pub fn Headers::to_js(self : Headers) -> @js.Value {
-  @js.Object::from_iter(self._.iter()).to_value()
+pub fn Headers::to_js(self : Headers) -> @js.Any {
+  headers_to_js(self.0)
+}
+
+///|
+fn headers_to_js(headers : Map[String, String]) -> @js.Any {
+  @js.from_entries(
+    headers.iter().map(pair => (pair.0, @js.any(pair.1))).collect(),
+  )
 }

@@ -1,0 +1,8 @@
+import {
+  "mizchi/js",
+  "mizchi/js-ffi/fetch",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"

@@ -1,47 +1,34 @@
-///| Fetch API Response
-pub type Response @js.Value
+///|
+/// A JavaScript Fetch API response.
+#external
+pub type Response
 
-///| js: response.json()
-extern "js" fn Response::js_json(v : Response) -> @js.Promise =
-  #| (v) => v.json()
+///|
+extern "js" fn Response::js_json(self : Response) -> @js.Promise[@js.Any] =
+  #| (self) => self.json()
 
-///| js: response.text()
-extern "js" fn Response::js_text(v : Response) -> @js.Promise =
-  #| (v) => v.text()
+///|
+extern "js" fn Response::js_text(self : Response) -> @js.Promise[String] =
+  #| (self) => self.text()
 
-///| js: response.status
-extern "js" fn Response::js_status(v : Response) -> @js.Value =
-  #| (v) => v.status
+///|
+pub extern "js" fn Response::status(self : Response) -> Int32 =
+  #| (self) => self.status
 
-///| js: response.status
-extern "js" fn Response::js_ok(v : Response) -> @js.Value =
-  #| (v) => v.ok
+///|
+pub extern "js" fn Response::body_used(self : Response) -> Bool =
+  #| (self) => self.bodyUsed
 
-///| js: response.status
-extern "js" fn Response::js_body_used(v : Response) -> @js.Value =
-  #| (v) => v.bodyUsed
+///|
+pub extern "js" fn Response::ok(self : Response) -> Bool =
+  #| (self) => self.ok
 
-///| response.status
-pub fn Response::status(v : Response) -> Int {
-  v.js_status().cast()
+///|
+pub async fn Response::json(self : Response) -> @js.Any {
+  self.js_json().wait()
 }
 
-///| response.bodyUsed
-pub fn Response::body_used(v : Response) -> Bool {
-  v.js_body_used().cast()
-}
-
-///| response.ok
-pub fn Response::ok(v : Response) -> Bool {
-  v.js_status().cast()
-}
-
-///| resposne.json()
-pub fn Response::json(v : Response) -> @js.Value!Error + Async {
-  v.js_json().wait!()
-}
-
-///| response.text()
-pub fn Response::text(v : Response) -> String!Error + Async {
-  v.js_text().wait!().cast()
+///|
+pub async fn Response::text(self : Response) -> String {
+  self.js_text().wait()
 }

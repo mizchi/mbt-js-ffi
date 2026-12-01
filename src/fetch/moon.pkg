@@ -1,0 +1,9 @@
+import {
+  "mizchi/js",
+}
+
+import {
+  "moonbitlang/async",
+} for "wbtest"
+
+supported_targets = "js"
